@@ -7,7 +7,10 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/tasks")
-@CrossOrigin(origins = "http://localhost:5173")
+@CrossOrigin(origins = {
+    "http://localhost:5173",
+    "https://placement-preparation-tracking-syst.vercel.app"
+})
 public class PreparationTaskController {
 
     private final PreparationTaskRepository repository;
