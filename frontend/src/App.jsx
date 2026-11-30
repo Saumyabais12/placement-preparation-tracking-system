@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useState } from "react";
 import "./App.css";
 
-const API_BASE = "http://localhost:8080/api";
+const API_BASE = "https://placement-preparation-tracking-system.onrender.com/api";
 
 const APPLICATION_STATUSES = [
   "APPLIED",
