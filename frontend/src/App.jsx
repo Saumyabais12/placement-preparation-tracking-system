@@ -765,82 +765,96 @@ function App() {
               No applications found. Add your first application above.
             </p>
           ) : (
-            <div className="table-wrap">
-              <table>
-                <thead>
-                  <tr>
-                    <th>Company / Role</th>
-                    <th>Applied date</th>
-                    <th>Status</th>
-                    <th>Notes</th>
-                    <th>Actions</th>
-                  </tr>
-                </thead>
-
-                <tbody>
-                  {filteredApplications.map((application) => (
-                    <tr key={application.id}>
-                      <td>
-                        <strong>{application.companyName}</strong>
-                        <small>{application.jobRole}</small>
-                        {application.jobLink && (
-                          <a
-                            href={application.jobLink}
-                            target="_blank"
-                            rel="noreferrer"
-                          >
-                            Open job link
-                          </a>
-                        )}
-                      </td>
-
-                      <td>{application.applicationDate || "—"}</td>
-
-                      <td>
-                        <select
-                          aria-label={`Status for ${application.companyName}`}
-                          value={application.status}
-                          onChange={(event) =>
-                            updateApplicationStatus(
-                              application,
-                              event.target.value
-                            )
-                          }
-                        >
-                          {APPLICATION_STATUSES.map((status) => (
-                            <option key={status} value={status}>
-                              {status}
-                            </option>
-                          ))}
-                        </select>
-                      </td>
-
-                      <td>{application.notes || "—"}</td>
-
-                      <td>
-                        <div className="actions">
-                          <button
-                            type="button"
-                            onClick={() => editApplication(application)}
-                          >
-                            Edit
-                          </button>
-                          <button
-                            type="button"
-                            className="danger"
-                            onClick={() =>
-                              deleteApplication(application.id)
-                            }
-                          >
-                            Delete
-                          </button>
-                        </div>
-                      </td>
+            <>
+              {/* Desktop/tablet layout */}
+              <div className="table-wrap applications-desktop">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Company / Role</th>
+                      <th>Applied date</th>
+                      <th>Status</th>
+                      <th>Notes</th>
+                      <th>Actions</th>
                     </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+                  </thead>
+                  <tbody>
+                    {filteredApplications.map((application) => (
+                      <tr key={application.id}>
+                        <td>
+                          <strong>{application.companyName}</strong>
+                          <small>{application.jobRole}</small>
+                          {application.jobLink && (
+                            <a href={application.jobLink} target="_blank" rel="noreferrer">
+                              Open job link
+                            </a>
+                          )}
+                        </td>
+                        <td>{application.applicationDate || "—"}</td>
+                        <td>
+                          <select
+                            aria-label={`Status for ${application.companyName}`}
+                            value={application.status}
+                            onChange={(event) => updateApplicationStatus(application, event.target.value)}
+                          >
+                            {APPLICATION_STATUSES.map((status) => (
+                              <option key={status} value={status}>{status}</option>
+                            ))}
+                          </select>
+                        </td>
+                        <td>{application.notes || "—"}</td>
+                        <td>
+                          <div className="actions">
+                            <button type="button" onClick={() => editApplication(application)}>Edit</button>
+                            <button type="button" className="danger" onClick={() => deleteApplication(application.id)}>Delete</button>
+                          </div>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+
+              {/* Mobile card layout */}
+              <div className="applications-mobile">
+                {filteredApplications.map((application) => (
+                  <article className="application-card" key={application.id}>
+                    <div className="application-card-heading">
+                      <div>
+                        <h4>{application.companyName}</h4>
+                        <p>{application.jobRole}</p>
+                      </div>
+                      <span className={`application-status status-${(application.status || "applied").toLowerCase()}`}>
+                        {application.status}
+                      </span>
+                    </div>
+                    <div className="application-card-details">
+                      <div><span>Applied date</span><strong>{application.applicationDate || "—"}</strong></div>
+                      <div><span>Notes</span><p>{application.notes || "—"}</p></div>
+                    </div>
+                    {application.jobLink && (
+                      <a className="application-job-link" href={application.jobLink} target="_blank" rel="noreferrer">Open job link ↗</a>
+                    )}
+                    <label className="application-card-status-control">
+                      Update status
+                      <select
+                        aria-label={`Status for ${application.companyName}`}
+                        value={application.status}
+                        onChange={(event) => updateApplicationStatus(application, event.target.value)}
+                      >
+                        {APPLICATION_STATUSES.map((status) => (
+                          <option key={status} value={status}>{status}</option>
+                        ))}
+                      </select>
+                    </label>
+                    <div className="actions application-card-actions">
+                      <button type="button" onClick={() => editApplication(application)}>Edit</button>
+                      <button type="button" className="danger" onClick={() => deleteApplication(application.id)}>Delete</button>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </>
           )}
         </div>
       </section>
