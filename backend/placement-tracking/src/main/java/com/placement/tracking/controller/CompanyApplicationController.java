@@ -11,11 +11,9 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/applications")
-@CrossOrigin(origins = {
+@CrossOrigin(originPatterns = {
     "http://localhost:5173",
-    "https://placement-preparation-tracking-syst.vercel.app",
-    "https://placement-preparation-tracking-system-hmx68mok8-phoenix-2d04.vercel.app",
-      "https://placement-preparation-tracking-system-git-main-phoenix-2d04.vercel.app"
+    "https://*.vercel.app"
 })
 public class CompanyApplicationController {
 
